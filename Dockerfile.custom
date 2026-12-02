@@ -69,15 +69,14 @@ RUN apt update && \
         libpulse-dev \
         libpipewire-0.3-dev \
         && \
-    rm -rf /var/lib/apt/lists/* 
+    rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p /blender.git && \
+RUN git clone https://github.com/NVIDIA/optix-dev.git --branch v9.1.0 /optix && \
+    mkdir -p /blender.git && \
     git clone https://projects.blender.org/blender/blender.git --branch v5.3.0 /blender.git/blender && cd /blender.git/blender && \
     python3 ./build_files/linux/install_linux_packages.py && \
     make update && \
-    make ninja 
-
-    # -BUILD_CMAKE_ARGS="-DWITH_CYCLES_CUDA_BINARIES=ON -DWITH_CYCLES_DEVICE_OPTIX=OFF"
+    make release ninja BUILD_CMAKE_ARGS="-DWITH_CYCLES_CUDA_BINARIES=ON -DWITH_CYCLES_DEVICE_OPTIX=ON -DOPTIX_ROOT_DIR=/optix"
 
 
 FROM nvidia/cuda:13.4.2-cudnn-devel-ubuntu26.04 AS hf-mount
@@ -311,6 +310,6 @@ RUN apt update && \
 
 
 COPY --from=browsers /browsers /browsers
-COPY --from=blender /blender.git/build_linux/bin /opt/blender
+COPY --from=blender /blender.git/build_linux_release/bin /opt/blender
 COPY --from=hf-mount /opt/rust/bin/hf-mount /opt/rust/bin/hf-mount-fuse /opt/rust/bin/hf-mount-nfs /usr/local/bin
 COPY --from=nemo /NeMo-Speech.cpp /NeMo-Speech.cpp
