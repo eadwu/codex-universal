@@ -270,6 +270,10 @@ ENV UV_NO_PROGRESS=1
 RUN apt update && \
     apt install -y \
         bubblewrap \
+        uidmap \
+        procps \
+        wget \
+        curl \
         git \
         && \
     apt install -y \
@@ -303,6 +307,9 @@ RUN apt update && \
         libegl1 \
         tmux \
         squashfs-tools \
+        && \
+    apt install -y \
+        libsentencepiece-dev \
         && \
     rm -rf /var/lib/apt/lists/* && \
     curl -L "https://github.com/nats-io/natscli/releases/download/v0.5.2/nats-0.5.2-$TARGETARCH.deb" -o nats.deb && \
