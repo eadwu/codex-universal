@@ -320,3 +320,5 @@ COPY --from=browsers /browsers /browsers
 COPY --from=blender /blender.git/build_linux_release/bin /opt/blender
 COPY --from=hf-mount /opt/rust/bin/hf-mount /opt/rust/bin/hf-mount-fuse /opt/rust/bin/hf-mount-nfs /usr/local/bin
 COPY --from=nemo /NeMo-Speech.cpp /NeMo-Speech.cpp
+
+ENV PATH=/opt/blender:$PATH
