@@ -29,7 +29,7 @@ RUN apt update && \
     rm -rf /var/lib/apt/lists/* 
 
 RUN mkdir -p /browsers && \
-    cd /browsers && npx --yes @puppeteer/browsers install chrome@stable && \
+    cd /browsers && npx --yes @puppeteer/browsers install chrome@160 && \
     cd /browsers && npx --yes @puppeteer/browsers install firefox@stable
 
 
